@@ -1,12 +1,34 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { browserCheck, OLD_BROWSER } from './src/app/browserCheck.ts';
+import ui from './src/content/ui.el.json' with { type: 'json' };
+
+/** The check of src/app/browserCheck.ts, inlined before the app so it runs even where the app cannot. */
+const oldBrowserCheck = {
+  name: 'old-browser-check',
+  transformIndexHtml: () => [
+    {
+      tag: 'script',
+      injectTo: 'body' as const,
+      children: `(${browserCheck.toString()})(window, ${JSON.stringify({ title: ui['start.failed.title'], body: ui['start.old.body'] })}, ${JSON.stringify(OLD_BROWSER)});`,
+    },
+  ],
+};
 
 export default defineConfig({
   // relative paths: the same build works at a domain root or a subpath (GitHub Pages)
   base: './',
+  // older tablets and phones too (src/app/browserSupport.ts says why each floor): an iPad
+  // Air 2 or mini 4 stays on iOS 15, an Android 6-7 tablet on the last Chrome it got.
+  // Syntax is lowered to these; the CSS features below them have fallbacks.
+  build: {
+    target: ['chrome105', 'edge105', 'firefox126', 'safari15.4'],
+    cssTarget: ['chrome105', 'edge105', 'firefox126', 'safari15.4'],
+  },
   plugins: [
     react(),
+    oldBrowserCheck,
     VitePWA({
       // never swap versions on its own: the app applies an update only on the start
       // screen or from the parent screen, never in the middle of a round

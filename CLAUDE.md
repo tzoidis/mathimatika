@@ -57,6 +57,7 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 - Hosted at https://tzoidis.github.io/mathimatika/ (repo `tzoidis/mathimatika`, public). Every push to `main` runs CI and, if it passes, deploys `dist/` to GitHub Pages.
 - **Same origin as Glossa** (`tzoidis.github.io`): IndexedDB names (`mathimatika`, `mathimatika-backups`) and any future storage key must never collide with Glossa's. The manifest has its own `id`.
 - Manual tablet checks: `docs/tablet-checklist.md`.
+- **Oldest browsers:** Safari 15.4 (iOS 15.4, so an iPad Air 2 or mini 4 still works), Chrome/Edge 105, Firefox 126. `build.target` in `vite.config.ts` lowers syntax to these; a newer API needs a guard, a newer CSS feature a fallback line before it. `src/app/browserCheck.ts` is inlined into `index.html` as a classic script: on anything older (or if the app fails before drawing) the parent reads a message instead of an empty screen. Taps never do coordinate maths (old Chrome measures differently under CSS `zoom`): the number line gives each number its own band.
 
 ## Conventions
 

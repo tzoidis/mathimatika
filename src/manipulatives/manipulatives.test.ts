@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { balance, tiltOf } from './balance.tsx';
-import { numberLine, showsLabel, tickAt } from './numberLine.tsx';
+import { numberLine, showsLabel, band } from './numberLine.tsx';
 import { rods } from './rods.tsx';
 import { route } from './route.tsx';
 import { mirror } from './mirror.tsx';
@@ -50,13 +50,11 @@ describe('number line', () => {
     expect(numberLine.highlightOf(solved)).toEqual(['7']);
   });
 
-  it('snaps a tap to the nearest number and never leaves the line', () => {
-    expect(tickAt(28, 556, 10)).toBe(0);
-    expect(tickAt(528, 556, 10)).toBe(10);
-    expect(tickAt(278, 556, 10)).toBe(5);
-    expect(tickAt(0, 556, 10)).toBe(0);
-    expect(tickAt(556, 556, 10)).toBe(10);
-    expect(tickAt(300, 556, 10)).toBe(5);
+  it('gives every number a band, and the bands cover the whole line', () => {
+    expect(band(0, 10)[0]).toBe(-Infinity);
+    expect(band(10, 10)[1]).toBe(Infinity);
+    for (let n = 0; n < 10; n++) expect(band(n, 10)[1]).toBe(band(n + 1, 10)[0]);
+    expect(band(5, 10)).toEqual([4.5, 5.5]);
   });
 
   it('labels the ends always, and the rest by level', () => {

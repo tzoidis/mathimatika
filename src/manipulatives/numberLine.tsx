@@ -1,7 +1,9 @@
 // The number line: tap anywhere along its tall strip and the marker snaps to the
-// nearest number, so a tick being narrow does not make it hard to hit.
+// nearest number, so a tick being narrow does not make it hard to hit. Each number owns
+// a band of the strip (half way to its neighbours, the ends out to the edges), so a tap
+// needs no coordinate maths: that would go wrong in browsers whose CSS zoom (src/app/fit.ts)
+// reports positions in a different scale from the tap.
 
-import type { MouseEvent } from 'react';
 import { t } from '../i18n.ts';
 import { formatNumber } from '../math-core/format.ts';
 import type { LineLabels } from '../math-core/generators/types.ts';
@@ -24,9 +26,9 @@ export interface NumberLineState {
 /** Space kept clear at each end of the strip, in pixels, so the end labels fit. */
 const INSET = 28;
 
-export function tickAt(x: number, width: number, max: number): number {
-  const along = (x - INSET) / (width - 2 * INSET);
-  return Math.min(max, Math.max(0, Math.round(along * max)));
+/** The stretch of the line that answers for a number, in numbers: the ends reach the edges. */
+export function band(tick: number, max: number): [number, number] {
+  return [tick === 0 ? -Infinity : tick - 0.5, tick === max ? Infinity : tick + 0.5];
 }
 
 export function showsLabel(tick: number, max: number, labels: LineLabels): boolean {
@@ -39,14 +41,21 @@ function View({ state, onChange, readOnly, highlight = [] }: ManipulativeViewPro
   const ticks = Array.from({ length: max + 1 }, (_, i) => i);
   const position = (tick: number) => `calc(${INSET}px + (100% - ${2 * INSET}px) * ${tick} / ${max})`;
 
-  const tap = (e: MouseEvent<HTMLDivElement>) => {
-    if (readOnly) return;
-    const box = e.currentTarget.getBoundingClientRect();
-    onChange({ ...state, at: tickAt(e.clientX - box.left, box.width, max) });
-  };
 
   return (
-    <div className={`number-line ${readOnly ? '' : 'number-line--active'}`} role="img" aria-label={numberLine.describe(state)} onClick={tap}>
+    <div className={`number-line ${readOnly ? '' : 'number-line--active'}`} role="img" aria-label={numberLine.describe(state)}>
+      {!readOnly &&
+        ticks.map((tick) => {
+          const [from, to] = band(tick, max);
+          return (
+            <span
+              key={tick}
+              className="line-band"
+              style={{ left: from === -Infinity ? 0 : position(from), right: to === Infinity ? 0 : `calc(100% - ${position(to)})` }}
+              onClick={() => onChange({ ...state, at: tick })}
+            />
+          );
+        })}
       <span className="line-track" style={{ left: INSET, right: INSET }} />
       {ticks.map((tick) => (
         <span key={tick} className="line-tick" style={{ left: position(tick) }}>

@@ -818,6 +818,14 @@ button {
   touch-action: none;
 }
 
+.line-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* above the ticks and labels, so a tap on them still lands */
+  z-index: 1;
+}
+
 .line-track {
   position: absolute;
   top: 56px;
@@ -2180,6 +2188,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* older browsers (before Safari 16.2, Chrome 111): plain, not see-through */
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 
@@ -2498,6 +2508,8 @@ button {
   justify-content: center;
   border: 0;
   overflow: hidden;
+  /* older browsers (before Safari 16.2, Chrome 111): plain, not see-through */
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 85%, transparent);
 }
 
