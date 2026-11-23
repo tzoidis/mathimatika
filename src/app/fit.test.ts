@@ -2,11 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { fitLightScale, fitScale } from './fit.ts';
 
 describe('fitScale', () => {
-  it('leaves a tablet as it is and never scales up', () => {
+  it('leaves a 1024×768 tablet as it is, both ways round', () => {
     expect(fitScale(1024, 768)).toBe(1);
     expect(fitScale(768, 1024)).toBe(1);
-    expect(fitScale(1280, 800)).toBe(1);
-    expect(fitScale(1920, 1080)).toBe(1);
+  });
+
+  it('grows on a larger tablet, by its tighter side, but not past 1.5', () => {
+    expect(fitScale(1366, 1024)).toBeCloseTo(1024 / 768);
+    expect(fitScale(1024, 1366)).toBeCloseTo(1024 / 768);
+    expect(fitScale(1280, 800)).toBeCloseTo(800 / 768);
+    expect(fitScale(2560, 1600)).toBe(1.5);
   });
 
   it('scales a phone down so the tablet layout fits, by its narrower side', () => {
@@ -24,5 +29,9 @@ describe('fitScale', () => {
     expect(fitLightScale(360, 640)).toBe(1);
     expect(fitLightScale(844, 390)).toBeCloseTo(390 / 560);
     expect(fitLightScale(1024, 768)).toBe(1);
+  });
+
+  it('grows the simple screens along with the questions on a larger tablet', () => {
+    expect(fitLightScale(1366, 1024)).toBeCloseTo(fitScale(1366, 1024));
   });
 });

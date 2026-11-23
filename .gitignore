@@ -13,3 +13,5 @@ docs/*.pdf
 .vscode/*
 !.vscode/extensions.json
 audio-trials/
+play-report/
+play-shots/

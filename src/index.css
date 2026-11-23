@@ -127,9 +127,10 @@ button {
   gap: 8px;
 }
 
+/* discreet, but a finger still finds it when a phone shrinks the screen (at least 44px) */
 .parent-lock {
-  width: 48px;
-  height: 48px;
+  width: 72px;
+  height: 72px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -698,13 +699,11 @@ button {
     flex-direction: column;
   }
 
-  /* under a wide picture the pad has less height: the keys keep their width, and the old height */
+  /* under a wide picture there is little height left: the pad becomes two rows, 1-5 and
+     6-0 like a number strip, so the keys keep their full size (on a sideways phone too) */
   .keypad-body:has(.scene--wide) .numpad {
-    gap: 10px 14px;
-  }
-
-  .keypad-body:has(.scene--wide) .numpad-key:not(.numpad-key--ok) {
-    height: 76px;
+    grid-template-columns: repeat(6, 96px) 12px 104px;
+    grid-template-areas: 'k1 k2 k3 k4 k5 del . ok' 'k6 k7 k8 k9 k0 . . ok';
   }
 }
 

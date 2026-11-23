@@ -14,6 +14,7 @@ Offline PWA for practising primary-school maths (grades 1-6), following the clas
 - `npm run ci` – everything CI runs, in order
 - `npm run build && npm run preview` – production build with the service worker (the dev server has no service worker)
 - `bash scripts/icons/render.sh` – re-renders the PNG app icons from `public/icon.svg` with headless Edge
+- `npm run play-all` – the robot player (Playwright, `e2e/`): every exercise to the end of a round and a whole session, at six phone and tablet sizes, in the local Edge on a dev server at port 5198; fails on page errors, stuck rounds, anything off the screen, child buttons under 44px. Local only, not in CI. `npm run play-report` shows the screenshots (also files in `play-shots/`, git-ignored); `PLAY=full` plays every stage. `?fast` (dev only) makes the audio silent; `src/dev/robot.ts` gives the robot the answer.
 - `python scripts/generate-audio/generate.py` – makes the clips that are missing or whose text changed, with the ElevenLabs voice «Eleni» (same voice and settings as Glossa). `--dry-run` lists them and spends nothing. Run it after changing a phrase in `audio.json` or a form in `numberWords.json`.
 
 Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping, so use only erasable TS syntax there).
@@ -23,7 +24,7 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 - **`C:\Code\Glossa` is read-only here.** Read it as a model and copy what fits; never change a file in it.
 - **The ElevenLabs key lives only in `.env` (or the PC's `~/.elevenlabs-key`), never in the app or in git.** The app never calls ElevenLabs.
 - **No network calls in app code.** No `fetch`, XHR, WebSocket, external URLs, analytics or cookies. `src/repoRules.test.ts` enforces this.
-- **No new dependency without the user's approval.** The stack is the one of Glossa (Vite, React, TypeScript, Dexie, vite-plugin-pwa, Vitest, `fake-indexeddb` for tests). `fast-check` is approved by the PRD for ΜΘ1; add each only in the milestone that needs it.
+- **No new dependency without the user's approval.** The stack is the one of Glossa (Vite, React, TypeScript, Dexie, vite-plugin-pwa, Vitest, `fake-indexeddb` for tests, `@playwright/test` for the robot player). `fast-check` is approved by the PRD for ΜΘ1; add each only in the milestone that needs it.
 - **NFC everywhere.** Content files must already be NFC (`validate-content` checks).
 - **No Greek text hardcoded outside `src/content/`.** UI strings go in `src/content/ui.el.json` and are read with `t()` from `src/i18n.ts`. Test files are exempt. `src/repoRules.test.ts` enforces this.
 - **Never an `<input>` for numbers**, for the child or the parent: use `src/ui/NumPad.tsx`, so the system keyboard never opens.
@@ -45,8 +46,8 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 
 ## Any screen, phone to tablet
 
-- The app is meant for other families too, on devices we do not know. The child's screens are laid out once, for a tablet, and must fit 1024×768 and 768×1024; a smaller screen shows the same layout scaled down with CSS `zoom` (`src/app/fit.ts`): class `fit` on a question round, `fit-light` on the simple screens (home, break, end, Workshop), which keep bigger buttons. Never scaled up. Start and the parent's screens are documents and are not scaled.
-- On a phone the 96px targets become about 45-50px. Check a layout change with the try page at a tablet size; the phone then follows.
+- The app is meant for other families too, on devices we do not know. The child's screens are laid out once, for a tablet, and must fit 1024×768 and 768×1024; any other screen shows the same layout scaled with CSS `zoom` (`src/app/fit.ts`): down on a phone, up on a larger tablet (at most 1.5×), only when the screen changes, never mid-round. Class `fit` on a question round, `fit-light` on the simple screens (home, break, end, Workshop), which keep bigger buttons on a phone. Start and the parent's screens are documents and are not scaled.
+- On a phone the 96px targets become about 45-50px. Check a layout change with the try page at a tablet size, then with the robot player.
 
 ## PWA
 

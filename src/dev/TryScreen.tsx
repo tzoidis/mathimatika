@@ -87,7 +87,7 @@ export default function TryScreen({ search }: { search: string }) {
   }
 
   return (
-    <main className="screen session fit" data-try={request.id}>
+    <main className="screen session fit" data-try={request.id} data-seed={seed}>
       <Question key={seed} round={roundOf(request.id, request.level, seed)} onAnswer={() => undefined} onComplete={() => setSeed(seed + 1)} roundIndex={0} />
     </main>
   );

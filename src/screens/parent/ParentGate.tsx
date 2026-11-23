@@ -23,7 +23,7 @@ export function ParentGate({ onPass, onCancel }: { onPass(): void; onCancel(): v
   };
 
   return (
-    <main className="screen screen--center parent-gate">
+    <main className="screen screen--center parent-gate fit-light">
       <div className="gate-card">
         <p className="gate-question">{pin ? t('parent.gate.pin') : t('parent.gate.question', { a: question.a, b: question.b })}</p>
         <output className="gate-value">{pin ? '•'.repeat(value.length) : value}</output>

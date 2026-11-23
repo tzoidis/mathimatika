@@ -27,6 +27,7 @@ import { mulberry32, newSeed } from '../../engine/rng.ts';
 import { CheckIcon, NotYetIcon, SpeakerIcon } from '../../ui/Icons.tsx';
 import { NumPad } from '../../ui/NumPad.tsx';
 import type { ExerciseProps } from '../types.ts';
+import { useRobotHook } from '../../dev/robot.ts';
 import type { QuestionItem } from './generate.ts';
 import { Dots, Scene } from './Scene.tsx';
 import { ObjectPicture } from './objects.tsx';
@@ -112,7 +113,7 @@ function GroupAnswer({ scene, choices, correct, revealed, onSubmit }: { scene: E
   return (
     <div className="groups">
       {choices.map((c, i) => (
-        <button key={c.value} type="button" className={`group-tile ${scene.bigSide === sides[i] ? 'group-tile--big' : ''} ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
+        <button key={c.value} type="button" data-value={c.value} className={`group-tile ${scene.bigSide === sides[i] ? 'group-tile--big' : ''} ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
           <Dots n={counts[i]!} />
         </button>
       ))}
@@ -124,7 +125,7 @@ function ChoiceAnswer({ choices, correct, revealed, onSubmit }: { choices: Choic
   return (
     <div className="choices">
       {choices.map((c) => (
-        <button key={c.label} type="button" className={`choice-tile ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
+        <button key={c.label} type="button" data-value={c.value} className={`choice-tile ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
           {c.label}
         </button>
       ))}
@@ -165,7 +166,7 @@ function PicturesAnswer({ scene, choices, correct, revealed, onSubmit }: { scene
       {choices.map((c, i) => {
         const { label, body } = content(c, i);
         return (
-          <button key={c.value} type="button" aria-label={label} className={`picture-tile ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
+          <button key={c.value} type="button" data-value={c.value} aria-label={label} className={`picture-tile ${revealed && String(c.value) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(c.value))}>
             {body}
           </button>
         );
@@ -180,6 +181,7 @@ function HeavierAnswer({ scene, correct, revealed, onSubmit }: { scene: Extract<
     <button
       type="button"
       aria-label={t('scale.pan')}
+      data-value={value}
       className={`scale-pan scale-pan--${side} ${scene.heavy === side ? 'scale-pan--down' : 'scale-pan--up'} ${scene.bigSide === side ? 'scale-pan--big' : ''} ${revealed && String(value) === correct ? 'choice-tile--shown' : ''}`}
       onClick={() => onSubmit(String(value))}
     >
@@ -219,7 +221,7 @@ function WeekAnswer({ scene, lit, correct, revealed, readable, onSubmit }: { sce
         const name = t(`day.${day}` as UiKey);
         const today = scene.kind === 'week' && day === scene.today;
         return (
-          <button key={day} type="button" aria-label={name} className={`week-day week-day--${day} ${today ? 'week-day--today' : ''} ${lit === day ? 'week-day--lit' : ''} ${revealed && String(day) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(day))}>
+          <button key={day} type="button" data-value={day} aria-label={name} className={`week-day week-day--${day} ${today ? 'week-day--today' : ''} ${lit === day ? 'week-day--lit' : ''} ${revealed && String(day) === correct ? 'choice-tile--shown' : ''}`} onClick={() => onSubmit(String(day))}>
             {today && <span className="week-sun" aria-label={t('week.today')} />}
             {readable(name) && <span className="week-name">{name}</span>}
           </button>
@@ -480,6 +482,8 @@ export function Question({ round, onAnswer, onComplete, roundIndex = 0 }: Exerci
       void audio.play({ kind: 'hint', key: 'together' });
     }
   };
+
+  useRobotHook({ answer: rightInput(problem), mode: problem.answerMode, submit: (a) => void submit(a) });
 
   const showingAnswer = revealed && input === '';
   const shown = showingAnswer ? labelOf(problem, rightInput(problem)) : labelOf(problem, input);

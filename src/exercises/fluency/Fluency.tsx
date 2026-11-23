@@ -12,6 +12,7 @@ import { formatNumber } from '../../math-core/format.ts';
 import { IconButton } from '../../ui/IconButton.tsx';
 import { HareIcon, SpeakerIcon, TurtleIcon } from '../../ui/Icons.tsx';
 import { NumPad } from '../../ui/NumPad.tsx';
+import { useRobotHook } from '../../dev/robot.ts';
 import type { ExerciseProps } from '../types.ts';
 
 const MAX_DIGITS = 2;
@@ -114,6 +115,9 @@ export function Fluency({ round, onAnswer, onComplete }: ExerciseProps) {
       void audio.play({ kind: 'hint', key: 'together' });
     }
   };
+
+  // before the tempo choice returns early: hooks run in the same order on every render
+  useRobotHook({ answer: formatNumber(factAnswer(fact)), mode: 'keypad', submit: () => void submit() });
 
   if (tempo === null) {
     const pick = (chosen: Tempo) => {
