@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../../app/AppContext.tsx';
 import { installUpdate, isInstalled, useUpdateReady } from '../../app/appUpdate.ts';
+import { useOfflineState } from '../../app/offline.ts';
 import { t } from '../../i18n.ts';
 import { backupDue } from '../../storage/backupFile.ts';
 import { IconButton } from '../../ui/IconButton.tsx';
@@ -50,6 +51,19 @@ function StorageStatus() {
   );
 }
 
+/** Whether the app can already play without internet; nothing on the dev server. */
+function OfflineStatus() {
+  const state = useOfflineState();
+  if (state === 'unknown') return null;
+  return (
+    <p className={`offline-status ${state === 'ready' ? 'help' : 'warn-text'}`}>
+      {t(`parent.offline.${state}`)}
+      {/* iPad and iPhone: the installed app keeps its own copy, apart from Safari's */}
+      {state !== 'unsupported' && !isInstalled() && <> {t('parent.offline.notInstalled')}</>}
+    </p>
+  );
+}
+
 function InstallNotice({ onContinue }: { onContinue(): void }) {
   return (
     <section className="parent-card install">
@@ -87,6 +101,8 @@ export function Parent({ onClose }: { onClose(): void }) {
           <HomeIcon />
         </IconButton>
       </header>
+      {/* also before installing: a new family should know when it is safe to go offline */}
+      <OfflineStatus />
       {!installAck ? (
         <InstallNotice onContinue={() => setInstallAck(true)} />
       ) : (

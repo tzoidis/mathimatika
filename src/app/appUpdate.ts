@@ -5,13 +5,17 @@
 
 import { useSyncExternalStore } from 'react';
 import { registerSW } from 'virtual:pwa-register';
+import { markOfflineUnsupported, watchOffline } from './offline.ts';
 
 let updateReady = false;
 let applyUpdate: ((reload?: boolean) => Promise<void>) | null = null;
 const listeners = new Set<() => void>();
 
 export function startServiceWorker(): void {
-  if (!('serviceWorker' in navigator)) return;
+  if (!('serviceWorker' in navigator)) {
+    markOfflineUnsupported();
+    return;
+  }
   applyUpdate = registerSW({
     onNeedRefresh() {
       updateReady = true;
@@ -19,6 +23,7 @@ export function startServiceWorker(): void {
     },
     onRegisteredSW(_url, registration) {
       if (!registration) return;
+      watchOffline(registration);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && !updateReady) void registration.update().catch(() => undefined);
       });

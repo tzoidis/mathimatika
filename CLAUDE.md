@@ -54,6 +54,7 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 - vite-plugin-pwa, `registerType: 'prompt'`: a new version waits and is applied only on the start screen, on arriving home, or from the parent screen (`src/app/appUpdate.ts`), never mid-round. The installed app looks for one each time it comes back from the background.
 - Everything is precached, including bundled clips; `base: './'` so the build works at a domain root or a subpath.
 - `navigator.storage.persist()` runs at startup when installed.
+- The parent screen says whether the app can already play offline (`src/app/offline.ts`: a worker that has finished installing holds a complete copy). The robot checks it on the production build (port 5199, `play-dist/`) with the connection cut (`e2e/offline.spec.ts`).
 - Hosted at https://tzoidis.github.io/mathimatika/ (repo `tzoidis/mathimatika`, public). Every push to `main` runs CI and, if it passes, deploys `dist/` to GitHub Pages.
 - **Same origin as Glossa** (`tzoidis.github.io`): IndexedDB names (`mathimatika`, `mathimatika-backups`) and any future storage key must never collide with Glossa's. The manifest has its own `id`.
 - Manual tablet checks: `docs/tablet-checklist.md`.

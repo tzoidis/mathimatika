@@ -7,6 +7,8 @@
 import { defineConfig } from '@playwright/test';
 
 const PORT = 5198;
+/** the production build with its service worker, for e2e/offline.spec.ts (the dev server has none) */
+export const BUILD_PORT = 5199;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -33,10 +35,19 @@ export default defineConfig({
     { name: 'big-tablet-sideways', use: { viewport: { width: 1366, height: 1024 } } },
     { name: 'big-tablet-upright', use: { viewport: { width: 800, height: 1280 } } },
   ],
-  webServer: {
-    command: `npx vite --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}/`,
-    reuseExistingServer: true,
-    timeout: 180_000,
-  },
+  webServer: [
+    {
+      command: `npx vite --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}/`,
+      reuseExistingServer: true,
+      timeout: 180_000,
+    },
+    {
+      // its own folder, so the robot never touches dist/
+      command: `npx vite build --outDir play-dist --emptyOutDir && npx vite preview --outDir play-dist --port ${BUILD_PORT} --strictPort`,
+      url: `http://localhost:${BUILD_PORT}/`,
+      reuseExistingServer: true,
+      timeout: 300_000,
+    },
+  ],
 });
