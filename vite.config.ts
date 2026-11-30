@@ -19,6 +19,9 @@ const oldBrowserCheck = {
 export default defineConfig({
   // relative paths: the same build works at a domain root or a subpath (GitHub Pages)
   base: './',
+  // the link back to miaidea.gr on the start screen (src/ui/MiaideaLink.tsx); kept out of
+  // src/ so the no-network rule (src/repoRules.test.ts) keeps catching real requests
+  define: { __MIAIDEA_URL__: JSON.stringify('https://miaidea.gr/') },
   // older tablets and phones too (src/app/browserSupport.ts says why each floor): an iPad
   // Air 2 or mini 4 stays on iOS 15, an Android 6-7 tablet on the last Chrome it got.
   // Syntax is lowered to these; the CSS features below them have fallbacks.
@@ -34,7 +37,7 @@ export default defineConfig({
       // screen or from the parent screen, never in the middle of a round
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['icon.svg', 'favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         // its own identity: Glossa is installed from the same origin (tzoidis.github.io)
         id: '/mathimatika/',

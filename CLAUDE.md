@@ -23,7 +23,7 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 
 - **`C:\Code\Glossa` is read-only here.** Read it as a model and copy what fits; never change a file in it.
 - **The ElevenLabs key lives only in `.env` (or the PC's `~/.elevenlabs-key`), never in the app or in git.** The app never calls ElevenLabs.
-- **No network calls in app code.** No `fetch`, XHR, WebSocket, external URLs, analytics or cookies. `src/repoRules.test.ts` enforces this.
+- **No network calls in app code.** No `fetch`, XHR, WebSocket, external URLs, analytics or cookies. `src/repoRules.test.ts` enforces this. The one link out is the lamp on the start screen back to https://miaidea.gr/ (`src/ui/MiaideaLink.tsx`, same corner in every miaidea game): a plain link the user taps, never a request; its URL is `__MIAIDEA_URL__`, defined in `vite.config.ts` so the test keeps watching `src/`.
 - **No new dependency without the user's approval.** The stack is the one of Glossa (Vite, React, TypeScript, Dexie, vite-plugin-pwa, Vitest, `fake-indexeddb` for tests, `@playwright/test` for the robot player). `fast-check` is approved by the PRD for ΜΘ1; add each only in the milestone that needs it.
 - **NFC everywhere.** Content files must already be NFC (`validate-content` checks).
 - **No Greek text hardcoded outside `src/content/`.** UI strings go in `src/content/ui.el.json` and are read with `t()` from `src/i18n.ts`. Test files are exempt. `src/repoRules.test.ts` enforces this.
@@ -55,8 +55,9 @@ Node ≥ 22.18 (scripts in `scripts/` run as plain `.ts` via Node type stripping
 - Everything is precached, including bundled clips; `base: './'` so the build works at a domain root or a subpath.
 - `navigator.storage.persist()` runs at startup when installed.
 - The parent screen says whether the app can already play offline (`src/app/offline.ts`: a worker that has finished installing holds a complete copy). The robot checks it on the production build (port 5199, `play-dist/`) with the connection cut (`e2e/offline.spec.ts`).
-- Hosted at https://tzoidis.github.io/mathimatika/ (repo `tzoidis/mathimatika`, public). Every push to `main` runs CI and, if it passes, deploys `dist/` to GitHub Pages.
-- **Same origin as Glossa** (`tzoidis.github.io`): IndexedDB names (`mathimatika`, `mathimatika-backups`) and any future storage key must never collide with Glossa's. The manifest has its own `id`.
+- Hosted at https://mathimatika.miaidea.gr/ on Cloudflare Workers static assets (`wrangler.jsonc`, build command `npm run build`, headers incl. `noindex` in `public/_headers`); every push to `main` deploys. Moving from https://tzoidis.github.io/mathimatika/: until the child's progress has been carried over (parent screen, export there, import here), GitHub Pages keeps deploying too; then the Pages job goes and the repo becomes private.
+- **Same origin as Glossa on GitHub Pages** (`tzoidis.github.io`): IndexedDB names (`mathimatika`, `mathimatika-backups`) and any future storage key must never collide with Glossa's. The manifest has its own `id` (`/mathimatika/`); keep it while Pages still serves the app. On its own subdomain the origin is no longer shared.
+- The tab icon (`public/favicon.svg`) is the miaidea.gr lamp; the installed app keeps its own icons.
 - Manual tablet checks: `docs/tablet-checklist.md`.
 - **Oldest browsers:** Safari 15.4 (iOS 15.4, so an iPad Air 2 or mini 4 still works), Chrome/Edge 105, Firefox 126. `build.target` in `vite.config.ts` lowers syntax to these; a newer API needs a guard, a newer CSS feature a fallback line before it. `src/app/browserCheck.ts` is inlined into `index.html` as a classic script: on anything older (or if the app fails before drawing) the parent reads a message instead of an empty screen. Taps never do coordinate maths (old Chrome measures differently under CSS `zoom`): the number line gives each number its own band.
 

@@ -8,6 +8,7 @@ import { installUpdate, useUpdateReady } from '../app/appUpdate.ts';
 import { t } from '../i18n.ts';
 import { LockIcon } from '../ui/Icons.tsx';
 import { Mascot } from '../ui/Mascot.tsx';
+import { MiaideaLink } from '../ui/MiaideaLink.tsx';
 
 export function Start({ onGo, onParent }: { onGo(): void; onParent(): void }) {
   const { audio, recheckVoice, settings } = useApp();
@@ -21,6 +22,7 @@ export function Start({ onGo, onParent }: { onGo(): void; onParent(): void }) {
 
   return (
     <main className="screen screen--center start">
+      <MiaideaLink />
       <Mascot mood="happy" size={220} />
       <button
         type="button"
