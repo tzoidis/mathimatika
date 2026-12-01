@@ -684,7 +684,7 @@
     "format": "mp3_24000_48"
   },
   "instruction/room-done-sky": {
-    "text": "Όλα είναι έτοιμα! Ώρα για τη μεγάλη γιορτή! Μπράβο για όλη τη δουλειά σου!",
+    "text": "Όλα είναι έτοιμα! Ώρα για τη μεγάλη γιορτή του Μπλεούλιου! Μπράβο για όλη τη δουλειά σου!",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
@@ -708,13 +708,13 @@
     "format": "mp3_24000_48"
   },
   "instruction/route-go": {
-    "text": "Πήγαινε τον σκαντζόχοιρο στο αστέρι.",
+    "text": "Πήγαινε τον Μπλεούλιο στο αστέρι.",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
   },
   "instruction/route-steps": {
-    "text": "Πόσα βήματα θέλει ο σκαντζόχοιρος ως το αστέρι;",
+    "text": "Πόσα βήματα θέλει ο Μπλεούλιος ως το αστέρι;",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
@@ -870,13 +870,13 @@
     "format": "mp3_24000_48"
   },
   "instruction/welcome": {
-    "text": "Γεια σου! Πάμε στο Εργαστήρι;",
+    "text": "Γεια σου! Είμαι ο Μπλεούλιος. Πάμε στο Εργαστήρι;",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
   },
   "instruction/which-arrow": {
-    "text": "Ποιο βελάκι πάει τον σκαντζόχοιρο στο αστέρι;",
+    "text": "Ποιο βελάκι πάει τον Μπλεούλιο στο αστέρι;",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
@@ -924,7 +924,7 @@
     "format": "mp3_24000_48"
   },
   "instruction/workshop-goal": {
-    "text": "Ετοιμάζουμε μια μεγάλη γιορτή! Γέμισε τα μέρη ένα ένα, και στο τέλος θα γιορτάσουμε όλοι μαζί.",
+    "text": "Ο Μπλεούλιος ετοιμάζει μια μεγάλη γιορτή! Γέμισε τα μέρη ένα ένα, και στο τέλος θα γιορτάσουμε όλοι μαζί.",
     "voice": "aTP4J5SJLQl74WTSRXKW",
     "model": "eleven_multilingual_v2",
     "format": "mp3_24000_48"
