@@ -1,10 +1,12 @@
-// Last step of `npm run build`. While CLOSED is true, dist/ is replaced by the
+// Last step of `npm run build`. Where the game is closed, dist/ is replaced by the
 // under-construction page in closed/: no game and no recordings are published.
-// To reopen the game: set CLOSED to false and push.
+// Open only on GitHub Pages; closed in every other build, so also on Cloudflare
+// (miaidea.gr). `OPEN=1 npm run build` keeps the game in a local build.
+// To reopen everywhere: set CLOSED to false and push.
 import { cpSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const CLOSED = true;
+const CLOSED = process.env.GITHUB_ACTIONS !== 'true' && process.env.OPEN !== '1';
 
 const root = join(import.meta.dirname, '..');
 if (CLOSED) {
