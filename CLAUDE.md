@@ -11,6 +11,7 @@ Offline PWA for practising primary-school maths (grades 1-6), following the clas
 - `npm run validate-content` – checks `src/content/*.json` (runs in CI)
 - `npm run typecheck` – `tsc -b`
 - `npm run build` – typecheck + production build
+- **The game is closed since 28-12-2026** (`CLOSED` in `scripts/closed.mjs`): the published build is only the under-construction page in `closed/`, without the game or its recordings, until the recorded voices are settled. The dev server still runs the game. Set `CLOSED` to false to reopen; the progress on each device is kept.
 - `npm run ci` – everything CI runs, in order
 - `npm run build && npm run preview` – production build with the service worker (the dev server has no service worker)
 - `bash scripts/icons/render.sh` – re-renders the PNG app icons from `public/icon.svg` with headless Edge

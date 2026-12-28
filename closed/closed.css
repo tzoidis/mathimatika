@@ -1,0 +1,27 @@
+/* The notebook look of miaidea.gr, for the one page shown while the game is closed. */
+@font-face { font-family: Comfortaa; src: url(./fonts/comfortaa-greek.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: Manrope; src: url(./fonts/manrope-greek.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #14213D;
+  font: 600 1.125rem/1.6 Manrope, system-ui, sans-serif;
+  background: #FFFDF7 repeating-linear-gradient(180deg, transparent 0 31px, #D6E4F5 31px 32px);
+}
+main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+h1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: 0 0 1.5rem;
+  /* a long word: capped by the screen width so it also fits with enlarged text */
+  font: 700 min(3rem, 11vw)/1 Comfortaa, ui-rounded, system-ui, sans-serif;
+}
+.paper { padding: .18em .34em .24em; border-radius: .2em; box-shadow: 0 6px 12px -7px rgba(60, 30, 10, .55); }
+.paper--red { background: #C2461F; color: #fff; transform: rotate(-3deg); }
+.paper--yellow { background: #FFC83D; transform: rotate(-1.5deg); }
+p { margin: 0; color: #1F4FB8; }
+.art { display: flex; align-items: flex-start; margin-top: 1.5rem; }
+.hedgehog { width: 55%; max-width: 13rem; height: auto; }
+.sun { width: 28%; max-width: 6.5rem; height: auto; }
